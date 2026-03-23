@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepshikha | Global Opportunities Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0d1b2a;--navy2:#162336;--gold:#c9a84c;--gold2:#e8c97a;
+  --cream:#f7f3ed;--white:#fff;--text:#1f2937;--muted:#6b7280;
+  --red:#dc2626;--orange:#ea580c;--green:#16a34a;--blue:#2563eb;
+  --purple:#7c3aed;--teal:#0d9488;
+}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--text)}
+a{text-decoration:none;color:inherit}
+
+/* TOP ALERT */
+.topbar{background:var(--gold);color:var(--navy);text-align:center;padding:8px 16px;font-size:12px;font-weight:600}
+.topbar a{color:var(--navy);text-decoration:underline;margin:0 6px}
+
+/* HEADER */
+header{background:var(--navy);position:sticky;top:0;z-index:300;box-shadow:0 2px 20px rgba(0,0,0,.4)}
+.hinner{max-width:1280px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.avatar{width:40px;height:40px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-weight:700;font-size:17px;color:var(--navy);flex-shrink:0}
+.brand h1{font-family:"Playfair Display",serif;font-size:17px;color:#fff;font-weight:600}
+.brand p{font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:.08em;margin-top:1px}
+.searchbox{display:flex;align-items:center;gap:8px;background:var(--navy2);border:1px solid rgba(201,168,76,.3);border-radius:8px;padding:8px 14px;width:280px}
+.searchbox input{background:none;border:none;outline:none;color:#fff;font-size:13px;width:100%;font-family:'Inter',sans-serif}
+.searchbox input::placeholder{color:#6b7280}
+.hlinks{display:flex;gap:5px;flex-wrap:wrap}
+.hbtn{padding:7px 13px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid rgba(201,168,76,.35);color:var(--gold2);background:none;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif;white-space:nowrap}
+.hbtn:hover,.hbtn.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#0f2744 55%,#1a3a5c 100%);padding:54px 24px 44px;text-align:center;overflow:hidden;position:relative}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 60%,rgba(201,168,76,.08),transparent 55%),radial-gradient(ellipse at 80% 20%,rgba(37,99,235,.07),transparent 50%)}
+.hero-inner{position:relative;z-index:1}
+.hero h2{font-family:"Playfair Display",serif;font-size:38px;font-weight:700;color:#fff;margin-bottom:10px}
+.hero h2 em{font-style:normal;color:var(--gold)}
+.hero-sub{font-size:14px;color:#9ca3af;max-width:580px;margin:0 auto 30px;line-height:1.75}
+.stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+.stat .n{font-family:"Playfair Display",serif;font-size:32px;font-weight:700;color:var(--gold)}
+.stat .l{font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+
+/* TABS */
+.tabbar{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:66px;z-index:200;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar-inner{max-width:1280px;margin:0 auto;padding:0 24px;display:inline-flex;min-width:100%}
+.tab{padding:14px 17px;border:none;background:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;transition:.2s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tab:hover{color:var(--navy)}
+.tab.on{color:var(--navy);border-bottom-color:var(--gold);font-weight:700}
+.tdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+/* MAIN */
+.main{max-width:1280px;margin:0 auto;padding:26px 24px 70px}
+
+/* BANNER */
+.banner{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:12px;padding:16px 20px;margin-bottom:24px;display:flex;gap:14px;align-items:flex-start}
+.banner-ico{font-size:22px;flex-shrink:0;margin-top:2px}
+.banner h4{color:var(--gold);font-size:13px;font-weight:700;margin-bottom:3px}
+.banner p{color:#9ca3af;font-size:12px;line-height:1.65}
+.banner code{color:var(--gold2);font-size:11px}
+
+/* TOOLBAR */
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px}
+.toolbar-left h3{font-family:"Playfair Display",serif;font-size:21px;color:var(--navy)}
+.toolbar-left p{font-size:12px;color:var(--muted);margin-top:2px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{padding:5px 12px;border-radius:20px;border:1px solid #d1d5db;background:#fff;font-size:11px;font-weight:500;color:var(--muted);cursor:pointer;transition:.2s;font-family:'Inter',sans-serif}
+.pill:hover,.pill.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#cnt{font-size:11px;color:var(--muted);background:var(--cream);padding:5px 12px;border-radius:20px;font-weight:500;white-space:nowrap}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(325px,1fr));gap:17px}
+
+/* CARD */
+.card{background:#fff;border-radius:12px;border:1px solid #e5e7eb;padding:19px 19px 15px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:all .22s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(13,27,42,.1);border-color:rgba(201,168,76,.45)}
+.stripe{position:absolute;top:0;left:0;width:3px;height:100%}
+.chead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.badge{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:3px 8px;border-radius:20px}
+.bphd{background:#eff6ff;color:#1d4ed8}
+.bsch{background:#f0fdf4;color:#15803d}
+.bint{background:#fff7ed;color:#c2410c}
+.bcer{background:#fdf4ff;color:#7c3aed}
+.bsum{background:#fefce8;color:#a16207}
+.bfel{background:#f0f9ff;color:#0369a1}
+.bres{background:#fff1f2;color:#be123c}
+.bcon{background:#f5f3ff;color:#6d28d9}
+.bgra{background:#ecfdf5;color:#065f46}
+.dl{font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.urg{background:#fef2f2;color:var(--red)}
+.son{background:#fff7ed;color:var(--orange)}
+.opn{background:#f0fdf4;color:var(--green)}
+.rol{background:#eff6ff;color:var(--blue)}
+.fre{background:#fdf4ff;color:var(--purple)}
+.card h3{font-family:"Playfair Display",serif;font-size:15px;font-weight:600;color:var(--navy);margin-bottom:4px;line-height:1.45}
+.org{font-size:10.5px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.card p{font-size:12.5px;color:var(--muted);line-height:1.7;flex:1;margin-bottom:12px}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ctags{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.tag{font-size:10px;background:var(--cream);color:var(--muted);padding:2px 6px;border-radius:4px}
+.clink{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--navy);padding:6px 12px;background:var(--cream);border-radius:6px;transition:.2s;white-space:nowrap;flex-shrink:0;border:1px solid #e5e7eb}
+.clink:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* LIVE */
+.live-wrap{display:none}
+.live-wrap.show{display:block}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.lcard{background:#fff;border-radius:10px;border:1px solid #e5e7eb;padding:16px;transition:.2s;display:flex;flex-direction:column;gap:8px}
+.lcard:hover{border-color:var(--gold);box-shadow:0 6px 20px rgba(13,27,42,.07);transform:translateY(-2px)}
+.ltag{display:inline-flex;align-items:center;gap:4px;font-size:10px;background:#f0fdf4;color:var(--green);padding:3px 8px;border-radius:20px;font-weight:700;width:fit-content}
+.lcard h4{font-size:13px;font-weight:700;color:var(--navy);line-height:1.4}
+.lcard p{font-size:12px;color:var(--muted);line-height:1.6;flex:1}
+
+/* EMPTY */
+.empty{grid-column:1/-1;text-align:center;padding:64px 20px;color:var(--muted)}
+.empty p:first-child{font-size:17px;margin-bottom:6px;color:var(--navy)}
+
+footer{background:var(--navy);text-align:center;padding:32px 24px;color:#6b7280;font-size:12px;line-height:2.1}
+footer span{color:var(--gold)}
+footer a{color:var(--gold2)}
+footer code{color:#9ca3af;font-size:11px}
+
+@media(max-width:700px){
+  .hero h2{font-size:26px}
+  .grid{grid-template-columns:1fr}
+  .searchbox{width:160px}
+  .hlinks{display:none}
+  .stats{gap:22px}
+  .stat .n{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  &#128308; Urgent: Scuola Normale Superiore Italy — <a href="https://www.sns.it/en/phd-programmes" target="_blank">PhD Deadline Apr 10</a> &nbsp;|&nbsp;
+  Indian Ocean Residency — <a href="https://mwfdelhi.hypotheses.org/19205" target="_blank">Apply for July 2026</a> &nbsp;|&nbsp;
+  South Asia Speaks Fellowship — <a href="https://southasiaspeaks.substack.com" target="_blank">Open Now</a>
+</div>
+
+<header>
+  <div class="hinner">
+    <div class="brand">
+      <div class="avatar">D</div>
+      <div>
+        <h1>Deepshikha</h1>
+        <p>Global Opportunities Hub</p>
+      </div>
+    </div>
+    <div class="searchbox">
+      <svg width="14" height="14" fill="none" stroke="#c9a84c" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Search by field, country, keyword..." oninput="go()">
+    </div>
+    <div class="hlinks">
+      <button class="hbtn on" onclick="setTab('all',this)">All</button>
+      <button class="hbtn" onclick="setTab('phd',this)">PhD</button>
+      <button class="hbtn" onclick="setTab('scholarship',this)">Scholarships</button>
+      <button class="hbtn" onclick="setTab('internship',this)">Internships</button>
+      <button class="hbtn" onclick="setTab('certificate',this)">Certificates</button>
+      <button class="hbtn" onclick="setTab('live',this)">&#128308; Live</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h2>Your <em>Academic Career</em> Dashboard</h2>
+    <p class="hero-sub">Every funded PhD, scholarship, internship, certificate, fellowship, residency and conference in humanities, film studies, media, gender studies and creative writing — curated for your career path.</p>
+    <div class="stats">
+      <div class="stat"><div class="n" id="sPhd">0</div><div class="l">PhD Positions</div></div>
+      <div class="stat"><div class="n" id="sSch">0</div><div class="l">Scholarships</div></div>
+      <div class="stat"><div class="n" id="sInt">0</div><div class="l">Internships</div></div>
+      <div class="stat"><div class="n" id="sCer">0</div><div class="l">Certificates</div></div>
+      <div class="stat"><div class="n" id="sOth">0</div><div class="l">Fellowships+</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="tabbar">
+  <div class="tabbar-inner">
+    <button class="tab on" onclick="setTab('all',this)"><span class="tdot" style="background:var(--gold)"></span>All</button>
+    <button class="tab" onclick="setTab('phd',this)"><span class="tdot" style="background:var(--blue)"></span>PhD Positions</button>
+    <button class="tab" onclick="setTab('scholarship',this)"><span class="tdot" style="background:var(--green)"></span>Scholarships</button>
+    <button class="tab" onclick="setTab('internship',this)"><span class="tdot" style="background:var(--orange)"></span>Internships</button>
+    <button class="tab" onclick="setTab('certificate',this)"><span class="tdot" style="background:var(--purple)"></span>Certificates</button>
+    <button class="tab" onclick="setTab('fellowship',this)"><span class="tdot" style="background:#0369a1"></span>Fellowships</button>
+    <button class="tab" onclick="setTab('residency',this)"><span class="tdot" style="background:#be123c"></span>Residencies</button>
+    <button class="tab" onclick="setTab('conference',this)"><span class="tdot" style="background:#6d28d9"></span>Conferences &amp; CFPs</button>
+    <button class="tab" onclick="setTab('calendar',this)"><span class="tdot" style="background:var(--teal)"></span>Calendar</button>
+    <button class="tab" onclick="setTab('live',this)"><span class="tdot" style="background:var(--red)"></span>&#128308; Live Databases</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="banner">
+    <div class="banner-ico">&#128204;</div>
+    <div>
+      <h4>How to use &nbsp;&bull;&nbsp; Last updated March 2026</h4>
+      <p>Use tabs or the search bar to filter. <strong style="color:#dc2626">Red</strong> = closes soon. <strong style="color:#ea580c">Orange</strong> = upcoming. <strong style="color:#16a34a">Green</strong> = open. <strong style="color:#7c3aed">Purple</strong> = free/low-cost. The <strong style="color:#dc2626">Live Databases</strong> tab links to always-updated external portals. To add new cards: edit the <code>data</code> array in the &lt;script&gt; tag at the bottom of this HTML file.</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <h3 id="secTitle">All Opportunities</h3>
+      <p id="secSub">PhD, Scholarships, Internships, Certificates, Fellowships and Residencies worldwide</p>
+    </div>
+    <div class="pills" id="regionPills">
+      <button class="pill on" onclick="setRegion('all',this)">All Regions</button>
+      <button class="pill" onclick="setRegion('india',this)">India</button>
+      <button class="pill" onclick="setRegion('uk',this)">UK</button>
+      <button class="pill" onclick="setRegion('europe',this)">Europe</button>
+      <button class="pill" onclick="setRegion('asia',this)">Asia</button>
+      <button class="pill" onclick="setRegion('global',this)">Global</button>
+      <span id="cnt">Loading...</span>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="live-wrap" id="liveWrap">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <h3>Live Databases &amp; Real-Time Feeds</h3>
+        <p>Always-updated external portals — open any to search live listings</p>
+      </div>
+    </div>
+    <div class="lgrid">
+      <div class="lcard"><span class="ltag">&#128308; Live PhD Europe</span><h4>Euraxess — EU Research Jobs</h4><p>Official EU portal for PhD positions, postdocs and fellowships across Europe. Filter by humanities and social sciences. Updated daily.</p><a href="https://euraxess.ec.europa.eu/jobs/search" target="_blank" class="clink" style="margin-top:4px;width:fit-content">Open &#8599;</a></div>
+      <div class="lcard"><span class="ltag">&#128308; Live UK Jobs</span><h4>Jobs.ac.uk</h4><p>UK's largest academic jobs board. PhD studentships, research fellowships and lectureships in film, media and humanities updated daily.</p><a href="https://www.jobs.ac.uk/search/?keywords=film+media+humanities" target="_blank" class="clink" style="margin-top:4px;width:fit-content">Open &#8599;</a></div>
+      <div class="lcard"><span class="ltag">&#128308; Live PhD Global</span><h4>PhDportal.eu</h4><p>Search thousands of PhD programmes worldwide. Filter by subject, country, funding type and start date. Includes Asia, Europe, Australia and Americas.</p><a href="https://www.phdportal.eu/search/#q=|d=humanities" target="_blank" class="clink" style="margin-top:4px;width:fit-content">Open &#8599;</a></div>
+      <div class="lcard"><span class="ltag">&#128308; Live Scholarships</span><h4>Scholars4Dev — Humanities</h4><p>Curated fully funded scholarships for developing country students. Updated regularly. Tracks humanities, social sciences and media studies specifically.</p><a href="https://www.scholars4dev.com/category/field-of-study/humanities-scholarships/" target="_blank" class="clink" style="margin-top:4px;width:fit-content">Open &#8599;</a></div>
+      <div class="lcard"><span class="ltag">&#128308; Live Daily</span><h4>Opportunity Desk</h4><p>Global aggregator updated daily. Scholarships, fellowships, grants, conferences and internships for early-career academics across all fields.</p><a href="https://opportunitydesk.org/category/field/arts-humanities/" target="_blank" class="clink" style="margin-top:4px;width:fit-content">Open &#8599;</a></div>
+      <div class="lcard"><span class="ltag">&#128308; Live India</span><h4>UGC / JRF Portal India</h4><p>Official portal for JRF, SRF and PhD fellowships at Indian universities. Check for new NET-JRF qualification cycles and fellowship upgrades.</p><a href="https://ugcnetonline.in" target="_blank" class="clink" style="margin-top:4px;width:fit-content">Open &#8599;</a></div>
+      <div class="lcard"><span class="ltag">&#128308; Live Global</span><h4>Academic Positions</h4><p>International academic job and PhD portal covering European, North American and Asian institutions. Strong humanities coverage with email alerts.</p><a href="https://academicpositions.com/jobs/humanities" target="_blank" class="clink" style="margin-top:4px;width:fit-content">Open &#8599;</a></div>
+      <div class="lcard"><span class="ltag">&#128308; Live CFP + Jobs</span><h4>H-Net Humanities Network</h4><p>Daily listings of conference CFPs, academic jobs, fellowships and editorial opportunities across all humanities disciplines. Free subscription alerts.</p><a href="https://www.h-net.org/jobs/" target="_blank" class="clink" style="margin-top:4px;width:fit-content">Open &#8599;</a></div>
+      <div class="lcard"><span class="ltag">&#128308; Live CFP</span><h4>CFPList — Calls for Papers</h4><p>Searchable database of academic conference calls for papers in literature, film, gender and media. Updated daily. Filter by deadline.</p><a href="https://cfplist.com" target="_blank" class="clink" style="margin-top:4px;width:fit-content">Open &#8599;</a></div>
+      <div class="lcard"><span class="ltag">&#128308; Live Internship India</span><h4>Internshala — Delhi Research Jobs</h4><p>India's largest internship platform. Filter content writing, research, journalism and media for paid internships in Delhi/NCR and remote.</p><a href="https://internshala.com/internships/content-writing-research-internship/" target="_blank" class="clink" style="margin-top:4px;width:fit-content">Open &#8599;</a></div>
+      <div class="lcard"><span class="ltag">&#128308; Live Global South</span><h4>Global South Opportunities</h4><p>Funded PhD positions, scholarships and fellowships for Global South scholars in humanities and social sciences. Regularly updated.</p><a href="https://www.globalsouthopportunities.com" target="_blank" class="clink" style="margin-top:4px;width:fit-content">Open &#8599;</a></div>
+      <div class="lcard"><span class="ltag">&#128308; Live Writing</span><h4>Duotrope — Writers Database</h4><p>Track literary magazines, residency calls, fellowships and writing grants. Filter by pay, genre and deadline for academic and creative nonfiction.</p><a href="https://duotrope.com" target="_blank" class="clink" style="margin-top:4px;width:fit-content">Open &#8599;</a></div>
+      <div class="lcard"><span class="ltag">&#128308; Live Scholarships</span><h4>ScholarshipDb.net</h4><p>Large scholarship database with filter for India-eligible, fully funded, arts and humanities. Updated frequently with new listings worldwide.</p><a href="https://scholarshipdb.net/scholarships-in-for/Humanities" target="_blank" class="clink" style="margin-top:4px;width:fit-content">Open &#8599;</a></div>
+      <div class="lcard"><span class="ltag">&#128308; Live Fellowship</span><h4>ResearchGate — Open Positions</h4><p>Browse open PhD and postdoc positions shared by researchers worldwide. Humanities and social sciences positions posted daily.</p><a href="https://www.researchgate.net/jobs" target="_blank" class="clink" style="margin-top:4px;width:fit-content">Open &#8599;</a></div>
+    </div>
+  </div>
+
+  <div class="live-wrap" id="calWrap">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <h3>Deadline Calendar (Manual Add)</h3>
+        <p>Click an entry to open Google Calendar with the date pre-filled, then save it to your own calendar.</p>
+      </div>
+    </div>
+    <div class="lgrid">
+      <!-- Scuola Normale Italy -->
+      <div class="lcard">
+        <span class="ltag" style="background:#fef2f2;color:var(--red)">Urgent &nbsp;&bull;&nbsp; Apr 10, 2026</span>
+        <h4>Scuola Normale Superiore — 28 Funded PhD Positions (Italy)</h4>
+        <p>Deadline 10 April 2026. Humanities and cultural studies. Add this as an all-day event titled "SNS PhD Deadline".</p>
+        <a class="clink" target="_blank"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scuola+Normale+PhD+deadline&dates=20260410/20260411&details=28+funded+PhD+positions+in+Humanities+at+Scuola+Normale+Superiore%2C+Italy&location=Online">
+          Add to Google Calendar &#8599;
+        </a>
+      </div>
+      <!-- Indian Ocean Residency -->
+      <div class="lcard">
+        <span class="ltag" style="background:#fef2f2;color:var(--red)">Urgent &nbsp;&bull;&nbsp; July 9–15, 2026</span>
+        <h4>Indian Ocean Writers Residency — History and Fiction</h4>
+        <p>Residency from 9 to 15 July 2026. Add this as a multi-day all-day event with travel buffer around it.</p>
+        <a class="clink" target="_blank"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Indian+Ocean+Residency&dates=20260709/20260716&details=Indian+Ocean+Writers+Residency+on+History+and+Fiction&location=India">
+          Add to Google Calendar &#8599;
+        </a>
+      </div>
+      <!-- DAAD HSK -->
+      <div class="lcard">
+        <span class="ltag" style="background:#fff7ed;color:var(--orange)">Upcoming &nbsp;&bull;&nbsp; Oct 2026</span>
+        <h4>DAAD HSK Summer School Scholarship — Application Deadline</h4>
+        <p>Use 15 October 2026 as a safe reminder date for the DAAD HSK scholarship deadline.</p>
+        <a class="clink" target="_blank"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=DAAD+HSK+deadline&dates=20261015/20261016&details=DAAD+HSK+Summer+School+Scholarship+application+deadline&location=Online">
+          Add to Google Calendar &#8599;
+        </a>
+      </div>
+      <!-- South Asia Speaks -->
+      <div class="lcard">
+        <span class="ltag" style="background:#fff7ed;color:var(--orange)">Upcoming &nbsp;&bull;&nbsp; Aug 2026 (Expected)</span>
+        <h4>South Asia Speaks Mentorship Fellowship — Application Window</h4>
+        <p>Create a reminder on 1 August 2026 to check and submit your South Asia Speaks application.</p>
+        <a class="clink" target="_blank"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=South+Asia+Speaks+applications&dates=20260801/20260802&details=South+Asia+Speaks+literary+mentorship+application+window&location=Online">
+          Add to Google Calendar &#8599;
+        </a>
+      </div>
+      <!-- Chevening -->
+      <div class="lcard">
+        <span class="ltag" style="background:#fff7ed;color:var(--orange)">Upcoming &nbsp;&bull;&nbsp; Nov 2026</span>
+        <h4>Chevening Scholarship — UK Masters Deadline</h4>
+        <p>Set an all-day reminder for 1 November 2026 as the Chevening deadline marker.</p>
+        <a class="clink" target="_blank"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Chevening+deadline&dates=20261101/20261102&details=Chevening+Scholarship+deadline+for+UK+Masters&location=Online">
+          Add to Google Calendar &#8599;
+        </a>
+      </div>
+      <!-- Erasmus Mundus -->
+      <div class="lcard">
+        <span class="ltag" style="background:#fff7ed;color:var(--orange)">Upcoming &nbsp;&bull;&nbsp; Jan–Feb 2027</span>
+        <h4>Erasmus Mundus Joint Master Degrees — Application Window</h4>
+        <p>Set a reminder on 5 January 2027 to check Erasmus Mundus calls and start applications.</p>
+        <a class="clink" target="_blank"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Erasmus+Mundus+applications&dates=20270105/20270106&details=Erasmus+Mundus+Joint+Masters+application+window&location=Online">
+          Add to Google Calendar &#8599;
+        </a>
+      </div>
+      <!-- MEXT -->
+      <div class="lcard">
+        <span class="ltag" style="background:#fff7ed;color:var(--orange)">Upcoming &nbsp;&bull;&nbsp; Apr–Jun 2027</span>
+        <h4>MEXT Japan — Research Scholarship Application</h4>
+        <p>Set a reminder for 1 April 2027 to check MEXT embassy route deadlines in India.</p>
+        <a class="clink" target="_blank"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=MEXT+Japan+applications&dates=20270401/20270402&details=MEXT+Japanese+Government+Scholarship+research+application+window&location=Embassy+of+Japan+in+India">
+          Add to Google Calendar &#8599;
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p><span>Deepshikha</span> &nbsp;|&nbsp; MA English Literature, University of Delhi</p>
+  <p>Film Studies &bull; Gender Studies &bull; Documentary &bull; Archival Theory &bull; Dalit Feminist Scholarship</p>
+  <p><a href="mailto:deepshikha.clg.info@gmail.com">deepshikha.clg.info@gmail.com</a></p>
+  <p style="margin-top:10px;font-size:11px;color:#374151">Host free: rename this file <code>index.html</code> &rarr; upload to a GitHub repo &rarr; Settings &rarr; Pages &rarr; Deploy from main</p>
+</footer>
+
+<script>
+const data = [
+// ── PhD INDIA ──────────────────────────────────────────────
+{t:"PhD — Humanities and Social Sciences",o:"IIT Madras, India",d:"Film Studies, Gender and Indian Cinema. Faculty include Dr. Aysha Viswamohan whose research on women, gender and Indian cinema is the closest supervisory fit for documentary and Dalit feminist work. JRF/SRF fellowship for NET-qualified candidates.",dl:"Rolling",dlc:"rol",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Film","Gender","India","JRF"],r:"india",c:"phd",link:"https://hss.iitm.ac.in/phd-admission"},
+{t:"PhD — Media Studies and Cultural Studies",o:"JNU — School of Arts and Aesthetics, Delhi",d:"India's strongest film and media studies programme. Fully funded via JRF. Research areas: postcolonial cinema, documentary, visual culture and performance studies.",dl:"June 2026",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Film","Media","Delhi","JRF"],r:"india",c:"phd",link:"https://www.jnu.ac.in/saa"},
+{t:"PhD — Screen Studies and Visual Culture",o:"University of Hyderabad, India",d:"UGC funded PhD in screen studies, media theory and cultural analysis. Faculty active in postcolonial film, gender and South Asian cinema.",dl:"June 2026",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Screen Studies","Visual Culture","India"],r:"india",c:"phd",link:"https://uohyd.ac.in/school-of-social-sciences-and-arts"},
+{t:"PhD — Sociology, Gender and Social Change",o:"TISS Mumbai, India",d:"Tata Institute of Social Sciences. Funded PhD in gender, media, caste and social change. Stipend available. Highly regarded for intersectional and feminist social research.",dl:"April 2026",dlc:"son",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Gender","Caste","TISS","India"],r:"india",c:"phd",link:"https://admissions.tiss.edu"},
+{t:"PhD — Cultural Studies and Dalit Studies",o:"Ambedkar University Delhi, India",d:"AUD's School of Liberal Studies offers a politically engaged PhD in Dalit studies, gender, film and contemporary theory. Fellowship for eligible candidates.",dl:"Rolling",dlc:"rol",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Dalit Studies","Gender","Delhi","India"],r:"india",c:"phd",link:"https://aud.ac.in"},
+// ── PhD UK ─────────────────────────────────────────────────
+{t:"PhD — Critical Theory and Cultural Studies",o:"University of Nottingham, UK",d:"Interdisciplinary programme where theory, film and politics are thought together. Faculty in media, postcolonial and cultural studies. Strong supervisory fit for Indian documentary research.",dl:"Check Site",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Cultural Theory","Film","UK"],r:"uk",c:"phd",link:"https://www.nottingham.ac.uk/humanities/departments/culture-film-media/index.aspx"},
+{t:"PhD — Film and Media Studies",o:"Lancaster University, UK",d:"Research on cinema as political contestation and Global South perspectives. Strong in documentary, film form and media cultures. Department of Film, Media and Cultural Studies.",dl:"Check Site",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Documentary","Global South","Film","UK"],r:"uk",c:"phd",link:"https://www.lancaster.ac.uk/fass/departments/film-media/"},
+{t:"PhD — South Asian Film and Media Studies",o:"SOAS University of London, UK",d:"World-leading institution for South Asian postcolonial and media research. Strong community for scholars working on Indian documentary, caste and gender. Rolling applications.",dl:"Rolling",dlc:"rol",b:"PhD",bc:"bphd",s:"#2563eb",tags:["South Asia","Postcolonial","Film","UK"],r:"uk",c:"phd",link:"https://www.soas.ac.uk/research/research-degrees"},
+{t:"PhD — Film and Television Studies",o:"University of Warwick, UK",d:"High-ranking film studies programme with strengths in critical theory, documentary studies and world cinema. AHRC-funded studentships advertised annually.",dl:"Check Site",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Film","Documentary","Critical Theory","UK"],r:"uk",c:"phd",link:"https://warwick.ac.uk/fac/arts/film/"},
+{t:"PhD — Gender Studies / Media Studies",o:"University of Leeds, UK",d:"Centre for Interdisciplinary Gender Studies. Strengths in transnational feminism, decolonial approaches and media representation. Directly relevant to feminist film and documentary work.",dl:"Check Site",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Gender Studies","Media","Decolonial","UK"],r:"uk",c:"phd",link:"https://ahc.leeds.ac.uk/research-centre-gender-studies"},
+{t:"PhD — Media and Communications",o:"Goldsmiths, University of London, UK",d:"One of the most radical media and cultural studies programmes in the UK. Focus on race, gender, postcolonialism and documentary activism. AHRC funding available.",dl:"Check Site",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Media","Cultural Studies","Race","UK"],r:"uk",c:"phd",link:"https://www.gold.ac.uk/pg/phd-media-communications/"},
+{t:"PhD — Film Studies",o:"University of Edinburgh, UK",d:"Strong in film theory, documentary studies and world cinema. SGSAH Doctoral Training Partnership funding. Faculty in postcolonial film and feminist media studies.",dl:"January 2027",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Film","Documentary","SGSAH","UK"],r:"uk",c:"phd",link:"https://www.ed.ac.uk/literatures-languages-cultures/film"},
+{t:"PhD — Screen and Media Studies",o:"University of Sussex, UK",d:"Interdisciplinary programme in film, media, cultural studies and politics. Strong research culture in activist media and documentary. Self-funded and funded options.",dl:"Rolling",dlc:"rol",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Film","Media","Cultural Studies","UK"],r:"uk",c:"phd",link:"https://www.sussex.ac.uk/study/phd"},
+{t:"PhD — Culture, Media and Creative Industries",o:"King's College London, UK",d:"KCL's Department of Culture, Media and Creative Industries offers funded PhDs with strong supervisory support in postcolonial media, South Asian cinema and feminist film theory.",dl:"Check Site",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Media","South Asian Cinema","Feminist","UK"],r:"uk",c:"phd",link:"https://www.kcl.ac.uk/cmci"},
+// ── PhD EUROPE ─────────────────────────────────────────────
+{t:"Doctoral Position — Theatre, Film and Media Studies",o:"University of Vienna, Austria",d:"SSH doctoral call. Prof. Nicole Kandioler-Biet supervises documentary film, postcolonial media and longitudinal documentary strategies. Access to Filmarchiv Austria.",dl:"SSH Call 2026",dlc:"son",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Documentary","Postcolonial","Austria","Funded"],r:"europe",c:"phd",link:"https://tfm.univie.ac.at/en/"},
+{t:"PhD — Cultural Studies (PAR 2026/167)",o:"University of Gothenburg, Sweden",d:"Salaried doctoral position. Culture, democracy and crisis research focus. FUDEM international research school. Fully aligned with documentary studies and political film.",dl:"Check Site",dlc:"son",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Cultural Studies","Democracy","Sweden","Salaried"],r:"europe",c:"phd",link:"https://www.gu.se/en/cultural-sciences"},
+{t:"PhD — Media Studies / Cultural Analysis",o:"University of Amsterdam, Netherlands",d:"Top European institution for media theory and cultural analysis. Fully salaried PhD positions. Strong postcolonial and feminist media research community. ASCA programme.",dl:"Rolling",dlc:"rol",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Media Theory","Cultural Analysis","Netherlands"],r:"europe",c:"phd",link:"https://www.uva.nl/en/research/phd-at-the-uva"},
+{t:"28 Funded PhD Positions in Humanities",o:"Scuola Normale Superiore, Italy",d:"Large-scale doctoral recruitment. Social Sciences, Humanities and Cultural Studies. Fully funded with stipend. International applicants welcome. One of Italy's most prestigious institutions.",dl:"April 10, 2026",dlc:"urg",b:"PhD",bc:"bphd",s:"#dc2626",tags:["Humanities","Cultural Studies","Italy","Urgent"],r:"europe",c:"phd",link:"https://www.sns.it/en/phd-programmes"},
+{t:"PhD — Gender Studies",o:"Lund University, Sweden",d:"Interdisciplinary PhD in gender studies with postcolonial theory, media and feminist methodology. Fully funded Swedish salaried doctoral position. Strong international research community.",dl:"Check Site",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Gender Studies","Postcolonial","Sweden","Funded"],r:"europe",c:"phd",link:"https://www.lu.se/programme/dege"},
+{t:"PhD — Media and Cultural Studies",o:"Utrecht University, Netherlands",d:"Graduate School of Humanities funded PhD positions. Research in film, media history, digital culture and postcolonial media studies. Graduate School Graduate Awards available.",dl:"Rolling",dlc:"rol",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Media","Film History","Netherlands"],r:"europe",c:"phd",link:"https://www.uu.nl/en/research/graduate-school-of-humanities"},
+{t:"PhD — Media Studies",o:"University of Helsinki, Finland",d:"Finnish doctoral education fully funded. Research in media, communication, cultural studies and documentary. International applicants welcome. No tuition fees.",dl:"Rolling",dlc:"rol",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Media","Finland","Fully Funded","No Fees"],r:"europe",c:"phd",link:"https://www.helsinki.fi/en/research/doctoral-education"},
+{t:"PhD Scholarships — Humanities (UK Degree in China)",o:"University of Nottingham Ningbo, China",d:"Fully funded PhD scholarships at UNNC Faculty of Humanities. Degree awarded by University of Nottingham UK. Perfect for those wanting a UK degree with lower cost of living.",dl:"March 31, 2026",dlc:"urg",b:"PhD",bc:"bphd",s:"#dc2626",tags:["China","UK Degree","Humanities","Urgent"],r:"asia",c:"phd",link:"https://www.nottingham.edu.cn/en/humanities-social-sciences/research/phd.aspx"},
+// ── PhD GLOBAL ─────────────────────────────────────────────
+{t:"CSC — Chinese Government Scholarship (PhD/Masters)",o:"200+ Universities, China",d:"Full tuition, accommodation, stipend and insurance. Open for humanities, media, cultural studies and social sciences at Peking, Fudan, Tsinghua and 200+ other universities.",dl:"Feb–Apr 2027",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Fully Funded","China","CSC","Prestigious"],r:"asia",c:"phd",link:"https://www.campuschina.org"},
+{t:"KGSP — Korean Government Scholarship",o:"NIIED, South Korea",d:"Full tuition, living stipend, Korean language training and airfare. Humanities and social science fields. Welcoming to Indian scholars. Applications open January annually.",dl:"Jan–Feb 2027",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Korea","Fully Funded","NIIED","Asia"],r:"asia",c:"phd",link:"https://www.niied.go.kr/user/nd35203.do"},
+{t:"MEXT Japanese Government Scholarship",o:"Ministry of Education, Japan",d:"Full tuition, monthly allowance and accommodation. Humanities and cultural studies programmes at top Japanese universities. Two routes: embassy and university.",dl:"Apr–Jun 2027",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Japan","Fully Funded","MEXT","Asia"],r:"asia",c:"phd",link:"https://www.studyinjapan.go.jp/en/smap_stopj-applications_research.html"},
+{t:"Taiwan Government Scholarship (PhD/Masters)",o:"Ministry of Education, Taiwan",d:"Full tuition and monthly stipend. Humanities, cultural studies and media available at NTU, NCCU and other top universities. Applications open March annually.",dl:"March 2027",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Taiwan","Fully Funded","Asia"],r:"asia",c:"phd",link:"https://taiwanscholarship.moe.gov.tw"},
+{t:"Vietnamese Government Scholarship",o:"VIED — Ministry of Education, Vietnam",d:"Full scholarships for Masters and PhD at Vietnamese universities. Humanities and cultural studies included. Low cost of living. Highly accessible and undersubscribed by Indian applicants.",dl:"Check Site",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Vietnam","Fully Funded","Asia","Accessible"],r:"asia",c:"phd",link:"https://vied.vn/en"},
+{t:"PhD — Cinema Studies",o:"University of Toronto, Canada",d:"World-class cinema studies programme. Doctoral fellowships available for international students. Strong faculty in postcolonial film, documentary and feminist film theory.",dl:"December 2026",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Cinema","Canada","Feminist","Fellowship"],r:"global",c:"phd",link:"https://www.utoronto.ca/"},
+{t:"PhD — Media Studies / Film",o:"Monash University, Australia",d:"Strong programme in media, culture and documentary studies. Australian government research training program funding available for international candidates in humanities.",dl:"October 2026",dlc:"opn",b:"PhD",bc:"bphd",s:"#2563eb",tags:["Film","Media","Australia","Funded"],r:"global",c:"phd",link:"https://www.monash.edu/graduate-research"},
+// ── SCHOLARSHIPS ───────────────────────────────────────────
+{t:"DAAD HSK Summer School Scholarship",o:"DAAD Germany — For Indian Students",d:"Full tuition, travel and monthly stipend for German university summer courses. Requires B1 German. Your St. Stephen's certificate qualifies you. Apply September 2026 for October deadline.",dl:"Oct 2026 Deadline",dlc:"son",b:"Scholarship",bc:"bsch",s:"#16a34a",tags:["Germany","Fully Funded","Summer","German Language"],r:"europe",c:"scholarship",link:"https://www.daad.in/en/"},
+{t:"Chevening Scholarship — Masters UK",o:"UK Foreign Commonwealth and Development Office",d:"Full funding for a one-year Masters at any UK university. Covers tuition, living costs and flights. Requires 2 years work experience. One of the most prestigious awards available.",dl:"Nov 2026 (Next Cycle)",dlc:"opn",b:"Scholarship",bc:"bsch",s:"#16a34a",tags:["UK","Masters","Fully Funded","Prestigious"],r:"uk",c:"scholarship",link:"https://www.chevening.org"},
+{t:"Commonwealth Scholarship — Masters and PhD",o:"Commonwealth Scholarship Commission, UK",d:"Fully funded Masters and PhD at UK universities for Commonwealth citizens. Strong track record in humanities and social sciences. Covers tuition, flights and maintenance.",dl:"Oct–Dec 2026",dlc:"opn",b:"Scholarship",bc:"bsch",s:"#16a34a",tags:["UK","Commonwealth","Fully Funded","Masters/PhD"],r:"uk",c:"scholarship",link:"https://cscuk.fcdo.gov.uk"},
+{t:"Erasmus Mundus Joint Master Degrees",o:"European Commission",d:"Full scholarship for joint Masters at multiple European universities simultaneously. Programmes in media studies, cultural heritage, gender studies and documentary available. €1,000/month stipend.",dl:"Jan–Feb 2027",dlc:"opn",b:"Scholarship",bc:"bsch",s:"#16a34a",tags:["Europe","Masters","Multi-Country","€1000/month"],r:"europe",c:"scholarship",link:"https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters"},
+{t:"Gates Cambridge Scholarship",o:"University of Cambridge, UK",d:"Full cost award for any postgraduate subject at Cambridge. Extremely competitive. One of the world's most prestigious scholarships. Requires exceptional research potential.",dl:"October 2026",dlc:"opn",b:"Scholarship",bc:"bsch",s:"#16a34a",tags:["Cambridge","Fully Funded","Prestigious","Competitive"],r:"uk",c:"scholarship",link:"https://www.gatescambridge.org"},
+{t:"Inlaks Shivdasani Foundation Scholarship",o:"Inlaks Foundation, India",d:"Funds exceptional Indian students for Masters and PhD at top universities worldwide. Dedicated to arts, humanities and social sciences. One of the best India-based scholarships for abroad study.",dl:"January 2027",dlc:"opn",b:"Scholarship",bc:"bsch",s:"#16a34a",tags:["India-based","Humanities","Arts","Top Universities"],r:"global",c:"scholarship",link:"https://www.inlaksfoundation.org"},
+{t:"Fulbright-Nehru Doctoral Research Fellowship",o:"United States-India Educational Foundation",d:"Funds Indian PhD students for 6–9 months of research in the USA. Covers travel, maintenance and health. Strong track record in humanities and social sciences.",dl:"July 2026",dlc:"opn",b:"Scholarship",bc:"bsch",s:"#16a34a",tags:["USA","India","Research Visit","Fellowship"],r:"global",c:"scholarship",link:"https://www.usief.org.in"},
+{t:"Felix Scholarship — Oxford and SOAS",o:"Felix Trust, UK",d:"Fully funded postgraduate scholarship for Indian, Pakistani and Sri Lankan students at Oxford and SOAS London. Covers all costs including college fees, maintenance and travel.",dl:"January 2027",dlc:"opn",b:"Scholarship",bc:"bsch",s:"#16a34a",tags:["Oxford","SOAS","Indian Applicants","Fully Funded"],r:"uk",c:"scholarship",link:"https://www.felixscholarship.org"},
+{t:"Marie Skłodowska-Curie Doctoral Networks",o:"European Commission — MSCA",d:"EU's flagship research funding. Doctoral Networks fund fully paid PhD positions at European institutions. Available in humanities and cultural studies. Budget €6.6 billion.",dl:"Various",dlc:"rol",b:"Scholarship",bc:"bsch",s:"#16a34a",tags:["Europe","Fully Funded","EU","PhD Network"],r:"europe",c:"scholarship",link:"https://marie-sklodowska-curie-actions.ec.europa.eu"},
+{t:"Stipendium Hungaricum — Masters and PhD",o:"Tempus Public Foundation, Hungary",d:"Full scholarship for Masters and PhD at Hungarian universities. Covers tuition, dormitory and monthly stipend. Open to humanities. Highly accessible and often undersubscribed.",dl:"January 2027",dlc:"opn",b:"Scholarship",bc:"bsch",s:"#16a34a",tags:["Hungary","Europe","Fully Funded","Accessible"],r:"europe",c:"scholarship",link:"https://stipendiumhungaricum.hu"},
+{t:"Nehru Trust for Cambridge",o:"Nehru Trust / Cambridge University, UK",d:"Awards for Indian students and scholars in humanities for study or research at Cambridge. Funds research visits, postgraduate study and archival work.",dl:"Check Site",dlc:"rol",b:"Scholarship",bc:"bsch",s:"#16a34a",tags:["Cambridge","India","Humanities","Research"],r:"uk",c:"scholarship",link:"https://www.nehrutrust.org.uk"},
+// ── INTERNSHIPS ────────────────────────────────────────────
+{t:"Research and Editorial Internship",o:"Economic and Political Weekly (EPW), Mumbai",d:"India's most respected social science journal. Research, editorial assistance and fact-checking roles. Excellent academic publishing experience and CV credential.",dl:"Rolling",dlc:"rol",b:"Internship",bc:"bint",s:"#ea580c",tags:["Editorial","Research","Mumbai","Academic Journal"],r:"india",c:"internship",link:"https://www.epw.in"},
+{t:"Journalism and Editorial Internship",o:"The Wire, India",d:"Leading independent digital media. Internship in journalism, editorial assistance and culture writing. Strong platform for published bylines in political and cultural journalism.",dl:"Rolling",dlc:"rol",b:"Internship",bc:"bint",s:"#ea580c",tags:["Journalism","Media","India","Published Bylines"],r:"india",c:"internship",link:"https://thewire.in"},
+{t:"Content and Culture Writing Internship",o:"Scroll.in, India",d:"Digital media covering culture, politics and arts. Internships for culture and literary writing. Good platform for published clips in creative and academic nonfiction.",dl:"Rolling",dlc:"rol",b:"Internship",bc:"bint",s:"#ea580c",tags:["Culture","Writing","Media","India"],r:"india",c:"internship",link:"https://scroll.in"},
+{t:"Editorial Internship — Long-form Journalism",o:"The Caravan Magazine, India",d:"India's finest long-form journalism and literary magazine. Editorial and research internships. One of the most prestigious media credentials for academic and creative writers.",dl:"Rolling",dlc:"rol",b:"Internship",bc:"bint",s:"#ea580c",tags:["Long-form","Editorial","Prestigious","India"],r:"india",c:"internship",link:"https://caravanmagazine.in"},
+{t:"Arts and Culture Programme Internship",o:"British Council India",d:"Internships in arts programming, cultural relations and research. Direct connection to UK academic institutions, film, media and creative industry networks.",dl:"Rolling",dlc:"rol",b:"Internship",bc:"bint",s:"#ea580c",tags:["Arts","UK-India","Culture","Networking"],r:"india",c:"internship",link:"https://www.britishcouncil.in"},
+{t:"Cultural Programme and Film Events Internship",o:"Goethe Institut India",d:"Germany's cultural institute. Internships in film events, cultural programming and academic exchange. Excellent preparation for DAAD scholarship applications.",dl:"Rolling",dlc:"rol",b:"Internship",bc:"bint",s:"#ea580c",tags:["Germany","Film","Culture","DAAD Prep"],r:"india",c:"internship",link:"https://www.goethe.de/ins/in/en/index.html"},
+{t:"French Cultural Institute Arts Internship",o:"Alliance Française India",d:"Internships in cultural events, French film programming and arts administration. Good for expanding international arts networks and language learning.",dl:"Rolling",dlc:"rol",b:"Internship",bc:"bint",s:"#ea580c",tags:["France","Film","Culture","Language"],r:"india",c:"internship",link:"https://www.afindia.org"},
+{t:"Academic Publishing Internship",o:"Sage Publications India",d:"One of the world's largest academic publishers. Editorial internships in social sciences and humanities journals. Direct pathway into academic publishing networks.",dl:"Rolling",dlc:"rol",b:"Internship",bc:"bint",s:"#ea580c",tags:["Publishing","Editorial","Academic","India"],r:"india",c:"internship",link:"https://in.sagepub.com"},
+{t:"Feminist Academic Publishing Internship",o:"Zubaan Books, New Delhi",d:"India's leading feminist academic press. Editorial, research and events internships. Publishes key texts in gender studies, Dalit feminism and postcolonial literature.",dl:"Rolling",dlc:"rol",b:"Internship",bc:"bint",s:"#ea580c",tags:["Feminist","Publishing","Dalit Feminism","Delhi"],r:"india",c:"internship",link:"https://zubaanbooks.com"},
+{t:"Documentary Film Production Internship",o:"Public Service Broadcasting Trust (PSBT), India",d:"India's leading documentary funding and broadcasting trust. Internships in documentary production, research and archival work directly relevant to the IIT Madras proposal.",dl:"Rolling",dlc:"rol",b:"Internship",bc:"bint",s:"#ea580c",tags:["Documentary","Film","Archive","India"],r:"india",c:"internship",link:"https://www.psbt.org"},
+{t:"Film Archive Research Internship",o:"Films Division of India, Mumbai",d:"Government of India's documentary and archival film body. Access to India's largest documentary film archive. Directly relevant to corpus research in Indian non-fiction cinema.",dl:"Check Site",dlc:"rol",b:"Internship",bc:"bint",s:"#ea580c",tags:["Archive","Documentary","Film","India"],r:"india",c:"internship",link:"https://filmsdivision.org"},
+{t:"Film Festival Programming Internship",o:"MAMI Mumbai Academy of Moving Image",d:"Internships in film programming, research and audience development at India's leading international film festival. Strong network for documentary and film studies scholars.",dl:"Rolling",dlc:"rol",b:"Internship",bc:"bint",s:"#ea580c",tags:["Film Festival","Documentary","Mumbai","Programming"],r:"india",c:"internship",link:"https://mumbaifilmfest.com"},
+{t:"Arts Funding and Research Internship",o:"India Foundation for the Arts, Bangalore",d:"India's foremost private arts foundation. Research and programme management internships in visual arts, performance, film and humanities advocacy.",dl:"Rolling",dlc:"rol",b:"Internship",bc:"bint",s:"#ea580c",tags:["Arts","Research","Humanities","Bangalore"],r:"india",c:"internship",link:"https://indiaifa.org"},
+{t:"Academic Book Editorial Internship",o:"Orient BlackSwan, India",d:"Major academic publisher in India covering social sciences, humanities, literature and politics. Editorial internships based in Delhi, Mumbai and Hyderabad offices.",dl:"Rolling",dlc:"rol",b:"Internship",bc:"bint",s:"#ea580c",tags:["Publishing","Editorial","Academic","India"],r:"india",c:"internship",link:"https://www.orientblackswan.com"},
+// ── CERTIFICATES ───────────────────────────────────────────
+{t:"Free Humanities and Film Courses",o:"Harvard Online Open Learning",d:"Fully free audit access to courses in literary studies, film, religion and cultural theory. Some verified certificates available at low cost with financial aid applications.",dl:"Always Free",dlc:"fre",b:"Certificate",bc:"bcer",s:"#7c3aed",tags:["Harvard","Free","Film","Humanities"],r:"global",c:"certificate",link:"https://pll.harvard.edu/subject/humanities/free"},
+{t:"Cultural Theory and Media Studies Certificate",o:"edX — UC Berkeley / University of Edinburgh",d:"Apply for edX financial aid (short written application, approved within 15 days) to waive fees entirely. Courses in critical theory, film studies and postcolonial thought.",dl:"Free via Aid",dlc:"fre",b:"Certificate",bc:"bcer",s:"#7c3aed",tags:["edX","Cultural Theory","Free Aid","Film"],r:"global",c:"certificate",link:"https://support.edx.org/hc/en-us/articles/215167857"},
+{t:"Documentary Film and Media Certificate",o:"Coursera — University of Amsterdam",d:"Apply for Coursera financial aid (2-paragraph application). Waives up to 90% of fees. Covers documentary theory, production and media analysis. Approved within 2 weeks.",dl:"Free via Aid",dlc:"fre",b:"Certificate",bc:"bcer",s:"#7c3aed",tags:["Documentary","Coursera","Free Aid","Amsterdam"],r:"global",c:"certificate",link:"https://learner.coursera.help/hc/en-us/articles/209819033"},
+{t:"Gender Studies and Feminist Theory",o:"FutureLearn — Groningen / Leeds / Open University",d:"Short online courses in gender, feminism and intersectionality from European universities. Free audit with optional certificate. Self-paced, directly relevant to your research.",dl:"Free Audit",dlc:"fre",b:"Certificate",bc:"bcer",s:"#7c3aed",tags:["Gender Studies","Feminism","FutureLearn","Free"],r:"global",c:"certificate",link:"https://www.futurelearn.com/subjects/social-sciences-subjects/gender-studies"},
+{t:"OpenLearn Free Courses — Humanities",o:"The Open University, UK",d:"Hundreds of fully free short courses in literature, media, history, film and cultural studies. No application needed. Direct enrolment. Excellent for skill certificates.",dl:"Always Free",dlc:"fre",b:"Certificate",bc:"bcer",s:"#7c3aed",tags:["Free","Humanities","Literature","UK Open Uni"],r:"global",c:"certificate",link:"https://www.open.edu/openlearn/free-courses/full-catalogue"},
+{t:"NPTEL Humanities and Social Sciences",o:"IIT/IISc — NPTEL India",d:"Free certified courses by IIT faculty in film studies, cultural studies, gender and literature. Certificates valid for academic and job applications in India. Swayam portal.",dl:"Semester Cycles — Free",dlc:"fre",b:"Certificate",bc:"bcer",s:"#7c3aed",tags:["IIT","NPTEL","Free","India"],r:"india",c:"certificate",link:"https://nptel.ac.in/course.html?discipline=Humanities%20and%20Social%20Sciences"},
+{t:"Yale Courses — Free Audit via Coursera",o:"Yale University on Coursera",d:"Audit Yale courses in literary theory, philosophy, film and humanities for free. Certificate available with Coursera financial aid application. Self-paced.",dl:"Free Audit",dlc:"fre",b:"Certificate",bc:"bcer",s:"#7c3aed",tags:["Yale","Humanities","Free Audit"],r:"global",c:"certificate",link:"https://www.coursera.org/yale"},
+{t:"TEFL Certificate — 120 Hours",o:"ITT International TEFL Training",d:"Accredited TEFL from $79. Self-paced, internationally recognised. Adds a teaching qualification to your academic profile for university teaching in India and abroad.",dl:"From ₹6,500",dlc:"fre",b:"Certificate",bc:"bcer",s:"#7c3aed",tags:["TEFL","Teaching","Low Cost","International"],r:"global",c:"certificate",link:"https://www.tefl.org"},
+{t:"German Language Certificate (B1/B2)",o:"Goethe Institut / St. Stephen's College, Delhi",d:"German language certification from B1 upward. Essential for DAAD scholarship eligibility. You are currently enrolled — complete B1 and document the certificate formally.",dl:"Ongoing — You Are Enrolled",dlc:"fre",b:"Certificate",bc:"bcer",s:"#7c3aed",tags:["German","Language","DAAD Essential","B1"],r:"india",c:"certificate",link:"https://www.goethe.de/ins/in/en/spr/kur.html"},
+{t:"Digital Humanities and Archival Studies",o:"Europeana Pro / Digital Methods Initiative",d:"Free and low-cost short courses in archival theory, digital archives and cultural heritage. Directly relevant to research on documentary archival practice.",dl:"Free / Low Cost",dlc:"fre",b:"Certificate",bc:"bcer",s:"#7c3aed",tags:["Archive","Digital Humanities","Free","Research"],r:"global",c:"certificate",link:"https://pro.europeana.eu/page/trainings"},
+// ── FELLOWSHIPS ────────────────────────────────────────────
+{t:"Charles Wallace India Trust Grants",o:"British Council / CWIT, UK",d:"Grants for Indian scholars, artists and writers to visit UK institutions for research, residencies and academic collaboration. Specifically for arts and humanities practitioners.",dl:"Various Rounds",dlc:"rol",b:"Fellowship",bc:"bfel",s:"#0369a1",tags:["UK","Research Grant","Humanities","India"],r:"uk",c:"fellowship",link:"https://www.britishcouncil.in/programmes/arts/charles-wallace-india-trust"},
+{t:"India Foundation for the Arts Project Grant",o:"India Foundation for the Arts, Bangalore",d:"Project grants for individual artists, scholars and researchers in performing arts, visual arts, film and humanities. Open to early-career academics and practitioners.",dl:"Rolling",dlc:"rol",b:"Grant",bc:"bgra",s:"#065f46",tags:["Arts","Film","Research Grant","India"],r:"india",c:"fellowship",link:"https://indiaifa.org/grants-and-projects.html"},
+{t:"South Asia Speaks Literary Mentorship",o:"South Asia Speaks",d:"Free 1:1 literary mentorship for unpublished writers across South Asia. Workshops, masterclasses and community for academic and creative writers. Open for 2026 applications.",dl:"Open Now 2026",dlc:"urg",b:"Fellowship",bc:"bfel",s:"#dc2626",tags:["Writing","Mentorship","Free","South Asia"],r:"india",c:"fellowship",link:"https://southasiaspeaks.substack.com"},
+{t:"KWI International Fellowships 2026–2027",o:"Kulturwissenschaftliches Institut, Germany",d:"Fellowships for PhD candidates and recent PhDs in digitalization and cultural sciences at KWI Essen. Interdisciplinary humanities focus. Fully funded, based in Germany.",dl:"September 2026",dlc:"opn",b:"Fellowship",bc:"bfel",s:"#0369a1",tags:["Germany","Digital Humanities","PhD","Funded"],r:"europe",c:"fellowship",link:"https://www.kwi-nrw.de/en/fellowships"},
+{t:"CRASSH Visiting Fellowships",o:"Centre for Research in Arts and Humanities, Cambridge",d:"Visiting fellowships for researchers at any career stage at Cambridge. Interdisciplinary humanities focus. Fully funded including accommodation and research allowance.",dl:"November 2026",dlc:"opn",b:"Fellowship",bc:"bfel",s:"#0369a1",tags:["Cambridge","Humanities","Visiting","Funded"],r:"uk",c:"fellowship",link:"https://www.crassh.cam.ac.uk/fellowships"},
+{t:"Sahitya Akademi Young Writers Award",o:"Sahitya Akademi, India",d:"India's national academy of letters. Fellowships and awards for emerging writers in Indian languages and English. Recognition for academic and creative writing careers.",dl:"Check Site",dlc:"rol",b:"Fellowship",bc:"bfel",s:"#0369a1",tags:["Writing","India","Award","Recognition"],r:"india",c:"fellowship",link:"https://sahitya-akademi.gov.in"},
+{t:"AHRC Collaborative Doctoral Award",o:"Arts and Humanities Research Council, UK",d:"Funded PhD in partnership with a non-university organisation such as a film archive, museum or media organisation. Ideal for documentary and archival research projects.",dl:"Check Site",dlc:"opn",b:"Fellowship",bc:"bfel",s:"#0369a1",tags:["AHRC","UK","Archive","Funded PhD"],r:"uk",c:"fellowship",link:"https://www.ukri.org/councils/ahrc/"},
+// ── SMALL ISLAND / LOW‑COMPETITION OPTIONS ────────────────
+{t:"PhD / Masters — University of Malta Scholarships",
+ o:"University of Malta",
+ d:"Small Mediterranean island state with relatively low competition compared to big EU systems. University of Malta offers scholarships and fee reductions for international Masters and PhD students in humanities, cultural studies and media.",
+ dl:"Check Site",dlc:"opn",b:"Scholarship",bc:"bsch",s:"#16a34a",
+ tags:["Malta","Island","Humanities","Low Competition"],
+ r:"europe",c:"scholarship",
+ link:"https://www.um.edu.mt/study/feesfunding/scholarships/"},
+{t:"Masters / PhD — University of the South Pacific",
+ o:"University of the South Pacific (USP)",
+ d:"Regional university serving 12 Pacific island countries (Fiji, Samoa, Tonga, etc.). USP and associated governments offer scholarships for international students; humanities and social sciences available with relatively small applicant pools.",
+ dl:"Check Site",dlc:"opn",b:"Scholarship",bc:"bsch",s:"#16a34a",
+ tags:["Pacific","Island","Humanities","USP"],
+ r:"asia",c:"scholarship",
+ link:"https://www.usp.ac.fj"},
+{t:"Graduate Study — University of the West Indies",
+ o:"University of the West Indies (UWI)",
+ d:"Multicampus university in Jamaica, Barbados, Trinidad and other Caribbean islands. Scholarships and bursaries for graduate study in humanities, cultural studies and gender with fewer Indian applicants than UK/US.",
+ dl:"Check Site",dlc:"opn",b:"Scholarship",bc:"bsch",s:"#16a34a",
+ tags:["Caribbean","Island","Humanities","UWI"],
+ r:"global",c:"scholarship",
+ link:"https://www.uwi.edu/gsr/scholarships"},
+{t:"Government / University Scholarships — Small Island States",
+ o:"ScholarshipsAds & ScholarshipTab Filters",
+ d:"Use the filters on ScholarshipAds and ScholarshipTab to search specifically for small island countries (Malta, Cyprus, Mauritius, Fiji, Solomon Islands, etc.). Low visibility opportunities that usually attract fewer applicants from India.",
+ dl:"Live Filter",dlc:"rol",b:"Scholarship",bc:"bsch",s:"#16a34a",
+ tags:["Small Islands","Low Competition","Filter","Global"],
+ r:"global",c:"scholarship",
+ link:"https://www.scholarshipsads.com"},
+// ── RESIDENCIES ────────────────────────────────────────────
+{t:"Sangam House International Writers Residency",o:"Sangam House, India",d:"Prestigious international residency in India. Nevatia Fellowship for nonfiction on social and cultural change. Board, lodge and writing time covered. International writers attend.",dl:"Rolling — Check Site",dlc:"rol",b:"Residency",bc:"bres",s:"#be123c",tags:["Writing","Nonfiction","India","International"],r:"india",c:"residency",link:"https://sangamhouse.org"},
+{t:"Indian Ocean Writers Residency",o:"Oxford Writing Tutor — July 2026",d:"9–15 July 2026. Academic and creative writers on history writing for wide audiences. Led by Oxford tutor Amal Chatterjee. Only 10 places. Apply immediately.",dl:"Apply Now — July 2026",dlc:"urg",b:"Residency",bc:"bres",s:"#dc2626",tags:["Writing","History","Oxford","10 Places Only"],r:"global",c:"residency",link:"https://mwfdelhi.hypotheses.org/19205"},
+{t:"MacDowell Creative Residency",o:"MacDowell, New Hampshire, USA",d:"One of the world's most prestigious creative residencies. Open to writers, scholars and artists. Covers room, board and studio. Fellowships available for nonfiction and academic writing.",dl:"Jan / Apr / Aug annually",dlc:"rol",b:"Residency",bc:"bres",s:"#be123c",tags:["USA","Creative Writing","Prestigious","Nonfiction"],r:"global",c:"residency",link:"https://www.macdowell.org"},
+{t:"Bread Loaf Writers Conference Scholarship",o:"Middlebury College, Vermont, USA",d:"Oldest writers conference in the USA. Scholarships and fellowships available for nonfiction and academic writing. Strong for building international writing networks.",dl:"February 2027",dlc:"opn",b:"Residency",bc:"bres",s:"#be123c",tags:["USA","Nonfiction","Scholarship","Conference"],r:"global",c:"residency",link:"https://www.middlebury.edu/bread-loaf-programs"},
+// ── CONFERENCES ────────────────────────────────────────────
+{t:"Visible Evidence — Documentary Studies Conference",o:"International Conference on Documentary Film",d:"The world's leading annual documentary studies conference. Submit paper proposals on archival documentary, political film, affect theory and Indian non-fiction cinema.",dl:"CFP — Check Site",dlc:"rol",b:"Conference",bc:"bcon",s:"#6d28d9",tags:["Documentary","CFP","World-leading","Film Studies"],r:"global",c:"conference",link:"http://www.visibleevidence.org"},
+{t:"SCMS Annual Conference",o:"Society for Cinema and Media Studies, USA",d:"Largest film and media studies conference globally. Submit proposals on documentary, affect theory, Dalit cinema or archival film. Indian cinema panels annually.",dl:"October 2026 CFP",dlc:"opn",b:"Conference",bc:"bcon",s:"#6d28d9",tags:["Film Studies","SCMS","USA","Annual"],r:"global",c:"conference",link:"https://www.cmstudies.org"},
+{t:"Screen Studies Conference",o:"University of Glasgow, UK",d:"Annual conference in film and screen studies. Strong focus on documentary, archive and cultural studies. Good platform for presenting your IIT Madras proposal findings.",dl:"CFP — Spring Annually",dlc:"opn",b:"Conference",bc:"bcon",s:"#6d28d9",tags:["Screen Studies","UK","Film","Archive"],r:"uk",c:"conference",link:"https://www.gla.ac.uk/schools/culture/research/screenStudies/"},
+{t:"Film and History Annual Conference",o:"Historians Film Committee, USA",d:"Specifically on the intersection of history and film including documentary. Strong platform for archival film theory, political documentary and Indian cinema work.",dl:"CFP — Check Site",dlc:"rol",b:"Conference",bc:"bcon",s:"#6d28d9",tags:["History","Documentary","USA","Film"],r:"global",c:"conference",link:"https://filmandhistory.org"},
+{t:"H-Net Humanities CFPs and Jobs",o:"H-Net Humanities and Social Sciences Network",d:"Daily live listings of conference calls for papers, academic job postings, fellowships and visiting positions across all humanities disciplines. Subscribe to email alerts.",dl:"Daily Updates",dlc:"rol",b:"Conference",bc:"bcon",s:"#6d28d9",tags:["CFP","Jobs","Daily","Humanities"],r:"global",c:"conference",link:"https://www.h-net.org/announce/"},
+];
+
+// ── ENGINE ──────────────────────────────────────────────────
+let activeTab = "all";
+let activeRegion = "all";
+
+const titles = {all:"All Opportunities",phd:"PhD Positions",scholarship:"Scholarships",internship:"Internships",certificate:"Certificates",fellowship:"Fellowships & Grants",residency:"Residencies",conference:"Conferences & CFPs",calendar:"Calendar"};
+const subs = {all:"PhD positions, scholarships, internships, certificates, fellowships and residencies worldwide",phd:"Fully funded and competitive PhD positions in humanities and media studies worldwide",scholarship:"Fully funded Masters, PhD and research scholarships worldwide",internship:"Research, editorial, film and content writing internships in India and abroad",certificate:"Free and low-cost certificates in humanities, film, gender and language",fellowship:"Research fellowships, grants and career development funding",residency:"Writing and academic residency programmes worldwide",conference:"Academic conferences and calls for papers in film and humanities",calendar:"Key deadlines with Google Calendar links you can save to your own calendar"};
+
+function filtered(){
+  const q = (document.getElementById("searchInput").value||"").toLowerCase();
+  return data.filter(o=>{
+    const tMatch = activeTab==="all" || o.c===activeTab;
+    const rMatch = activeRegion==="all" || o.r===activeRegion;
+    const qMatch = !q || (o.t+o.o+o.d+o.tags.join(" ")+o.c+o.r).toLowerCase().includes(q);
+    return tMatch && rMatch && qMatch;
+  });
+}
+
+function render(arr){
+  const g = document.getElementById("grid");
+  if(!arr.length){
+    g.innerHTML = '<div class="empty"><p>No opportunities found</p><p style="font-size:13px;margin-top:6px">Try a different search term or region</p></div>';
+    document.getElementById("cnt").textContent = "0 results";
+    return;
+  }
+  g.innerHTML = arr.map(o=>`
+    <div class="card">
+      <div class="stripe" style="background:${o.s}"></div>
+      <div class="chead">
+        <span class="badge ${o.bc}">${o.b}</span>
+        <span class="dl ${o.dlc}">${o.dl}</span>
+      </div>
+      <h3>${o.t}</h3>
+      <div class="org">${o.o}</div>
+      <p>${o.d}</p>
+      <div class="cfoot">
+        <div class="ctags">${o.tags.slice(0,3).map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+        <a href="${o.link}" target="_blank" class="clink">Apply &#8599;</a>
+      </div>
+    </div>`).join("");
+  document.getElementById("cnt").textContent = arr.length+" opportunities";
+}
+
+function setTab(tab, el){
+  activeTab = tab;
+  document.querySelectorAll(".tab,.hbtn").forEach(x=>x.classList.remove("on"));
+  document.querySelectorAll(`.tab,.hbtn`).forEach(x=>{
+    try{ if(x.getAttribute("onclick")&&x.getAttribute("onclick").includes("'"+tab+"'")) x.classList.add("on"); }catch(e){}
+  });
+  const lw = document.getElementById("liveWrap");
+  const cw = document.getElementById("calWrap");
+  const g  = document.getElementById("grid");
+
+  if (tab === "live") {
+    lw.classList.add("show");
+    cw.classList.remove("show");
+    g.style.display = "none";
+    document.getElementById("cnt").textContent = "14 live sources";
+    document.getElementById("secTitle").textContent = "Live Databases";
+    document.getElementById("secSub").textContent = "Real-time, always-updated external portals";
+  } else if (tab === "calendar") {
+    lw.classList.remove("show");
+    cw.classList.add("show");
+    g.style.display = "none";
+    document.getElementById("cnt").textContent = "Google Calendar shortcuts";
+    document.getElementById("secTitle").textContent = "Deadline Calendar";
+    document.getElementById("secSub").textContent = "Add key application dates directly to your own Google Calendar";
+  } else {
+    lw.classList.remove("show");
+    cw.classList.remove("show");
+    g.style.display = "grid";
+    document.getElementById("secTitle").textContent = titles[tab] || "Opportunities";
+    document.getElementById("secSub").textContent = subs[tab] || "";
+    render(filtered());
+  }
+}
+
+function setRegion(r,el){
+  activeRegion = r;
+  document.querySelectorAll("#regionPills .pill").forEach(p=>p.classList.remove("on"));
+  el.classList.add("on");
+  render(filtered());
+}
+
+function go(){ render(filtered()); }
+
+// Init stats
+document.getElementById("sPhd").textContent = data.filter(o=>o.c==="phd").length;
+document.getElementById("sSch").textContent = data.filter(o=>o.c==="scholarship").length;
+document.getElementById("sInt").textContent = data.filter(o=>o.c==="internship").length;
+document.getElementById("sCer").textContent = data.filter(o=>o.c==="certificate").length;
+document.getElementById("sOth").textContent = data.filter(o=>["fellowship","residency","conference"].includes(o.c)).length;
+render(data);
+document.getElementById("cnt").textContent = data.length+" opportunities";
+</script>
+</body>
+</html>
